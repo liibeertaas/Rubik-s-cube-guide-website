@@ -1,0 +1,58 @@
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk', var(--font-sans);
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* fixed cube sticker colors — independent of theme */
+  --cube-white: #f4f4f0;
+  --cube-yellow: #f5c518;
+  --cube-red: #c0392b;
+  --cube-orange: #e07b1f;
+  --cube-blue: #2456a8;
+  --cube-green: #2e9e5b;
+}
+
+:root[data-theme='light'] {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --text: #1c1a17;
+  --muted: #6b6560;
+  --accent: #c85a28;
+  --accent-contrast: #fff8f2;
+  --border: #e7e2d8;
+}
+
+:root[data-theme='dark'] {
+  --bg: #15130f;
+  --surface: #1d1b17;
+  --surface-raised: #262319;
+  --text: #f2efe9;
+  --muted: #a39b8e;
+  --accent: #f0904d;
+  --accent-contrast: #1c1006;
+  --border: #322d24;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+code,
+kbd,
+.alg-notation {
+  font-family: var(--font-mono);
+}

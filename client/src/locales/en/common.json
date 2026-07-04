@@ -1,0 +1,30 @@
+{
+  "site": {
+    "title": "Cubic",
+    "tagline": "Interactive Rubik's Cube solving guide"
+  },
+  "nav": {
+    "cubeTypes": "Cube types",
+    "methods": "Methods",
+    "cube3x3": "3×3",
+    "lbl": "Layer-by-Layer (LBL)",
+    "cfop": "CFOP (Fridrich)",
+    "menu": "Menu"
+  },
+  "theme": {
+    "toggleToLight": "Light theme",
+    "toggleToDark": "Dark theme"
+  },
+  "language": {
+    "uk": "Українська",
+    "en": "English"
+  },
+  "home": {
+    "heading": "Learn to solve the Rubik's Cube",
+    "subheading": "Theory and practice with interactive 3D visualization of every step.",
+    "cta": "Start with Layer-by-Layer"
+  },
+  "footer": {
+    "notationHint": "Algorithm notation is language-neutral (R, U, F, ...)"
+  }
+}
