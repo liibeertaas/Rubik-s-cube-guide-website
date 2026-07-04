@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import type { AlgCaseDTO } from '@cubic/shared';
 import { CubeDiagram } from '@/components/cube/CubeDiagram';
 import { CubePlayer, type CubeStickering } from '@/components/cube/CubePlayer';
 import { invertAlg } from '@/lib/cubeAlg';
@@ -77,6 +78,41 @@ function ScrambleDemo() {
   );
 }
 
+function LivePllCases() {
+  const [cases, setCases] = useState<AlgCaseDTO[]>();
+  const [error, setError] = useState<string>();
+
+  useEffect(() => {
+    fetch('/api/cases?method=cfop&stage=pll&group=PLL&lang=uk&limit=21')
+      .then((r) => r.json())
+      .then((body) => setCases(body.data))
+      .catch((err) => setError(String(err)));
+  }, []);
+
+  if (error) return <p className="text-sm text-red-500">Failed to load: {error}</p>;
+
+  return (
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+      {cases?.map((c) => (
+        <div key={c.caseId} className="rounded-lg border border-border bg-surface p-3 text-center">
+          <p className="alg-notation text-xs font-semibold">{c.caseId.replace('PLL-', '')}</p>
+          <div className="mt-2 flex justify-center">
+            <CubePlayer
+              alg={c.algs[0].notation}
+              setupAlg={c.setupAlg}
+              setupAnchor={c.setupAnchor}
+              stickering={c.stickering}
+              visualization="3D"
+              size={100}
+              controls={false}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function CubeDevPage() {
   const suneSetup = useInverted(SUNE);
 
@@ -142,6 +178,17 @@ export function CubeDevPage() {
         </DemoCard>
 
         <ScrambleDemo />
+      </div>
+
+      <div>
+        <h2 className="font-heading text-2xl font-semibold">21 PLL cases (з API/БД)</h2>
+        <p className="mt-1 text-sm text-muted">
+          Живі дані з <code className="alg-notation">GET /api/cases</code> — перевірка, що seed-скрипт коректно
+          згенерував <code className="alg-notation">setupAlg</code> для кожного кейсу.
+        </p>
+        <div className="mt-4">
+          <LivePllCases />
+        </div>
       </div>
     </section>
   );

@@ -10,10 +10,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "paths": {
-      "@cubic/shared": ["../shared/src/index.ts"]
-    }
+    "resolveJsonModule": true
   },
   "include": ["src"]
 }

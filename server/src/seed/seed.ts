@@ -1,0 +1,104 @@
+import mongoose from 'mongoose';
+import { connectDb } from '../config/db.js';
+import { invertAlg } from '../lib/cubeAlg.js';
+import { AlgCaseModel } from '../models/AlgCase.js';
+import { MethodModel } from '../models/Method.js';
+import { StageModel } from '../models/Stage.js';
+import { PLL_CASES } from './pllData.js';
+
+async function seedMethods() {
+  await MethodModel.findOneAndUpdate(
+    { slug: 'lbl' },
+    {
+      slug: 'lbl',
+      name: { uk: 'Пошаровий метод', en: 'Layer-by-Layer' },
+      summary: {
+        uk: "Найпростіший спосіб зібрати кубик пошарово — знизу вгору, без запам'ятовування великої кількості алгоритмів.",
+        en: 'The simplest way to solve the cube layer by layer, without memorizing many algorithms.',
+      },
+      order: 1,
+    },
+    { upsert: true, setDefaultsOnInsert: true },
+  );
+
+  await MethodModel.findOneAndUpdate(
+    { slug: 'cfop' },
+    {
+      slug: 'cfop',
+      name: { uk: 'CFOP (Фрідріх)', en: 'CFOP (Fridrich)' },
+      summary: {
+        uk: 'Швидкісний метод: Хрест, F2L, OLL, PLL. Вимагає запам\'ятовування алгоритмів.',
+        en: 'A speedsolving method: Cross, F2L, OLL, PLL. Requires memorizing algorithms.',
+      },
+      order: 2,
+      prerequisiteSlug: 'lbl',
+    },
+    { upsert: true, setDefaultsOnInsert: true },
+  );
+}
+
+async function seedPllStage() {
+  await StageModel.findOneAndUpdate(
+    { methodSlug: 'cfop', slug: 'pll' },
+    {
+      methodSlug: 'cfop',
+      slug: 'pll',
+      title: { uk: 'PLL — перестановка останнього шару', en: 'PLL — Permute Last Layer' },
+      order: 4,
+      theory: {
+        uk: '## PLL\n\nОстанній крок CFOP: після орієнтації останнього шару (OLL) потрібно переставити кути й ребра верхньої грані на свої місця. Існує 21 випадок PLL. Більшість кейсів вимагає розпізнати, які кути/ребра вже на місці, і, за потреби, зробити AUF (поворот верхньої грані) перед стартом та після завершення алгоритму.',
+        en: '## PLL\n\nThe final CFOP step: after orienting the last layer (OLL), permute its corners and edges into place. There are 21 PLL cases. Most cases require recognizing which pieces are already correct, and applying an AUF (top-face turn) before and/or after the algorithm.',
+      },
+      tips: {
+        uk: 'Групуй кейси за типом: лише ребра (Ua, Ub, H, Z), лише кути (Aa, Ab, E), решта — комбіновані. Це спрощує розпізнавання.',
+        en: 'Group cases by type: edges-only (Ua, Ub, H, Z), corners-only (Aa, Ab, E), the rest are combined swaps. This makes recognition easier.',
+      },
+    },
+    { upsert: true, setDefaultsOnInsert: true },
+  );
+}
+
+async function seedPllCases() {
+  for (const [index, seed] of PLL_CASES.entries()) {
+    const setupAlg = await invertAlg(seed.alg);
+
+    await AlgCaseModel.findOneAndUpdate(
+      { caseId: seed.caseId },
+      {
+        methodSlug: 'cfop',
+        stageSlug: 'pll',
+        group: 'PLL',
+        caseId: seed.caseId,
+        name: seed.name,
+        order: index + 1,
+        algs: [{ notation: seed.alg, isRecommended: true }],
+        setupAlg,
+        setupAnchor: 'end',
+        stickering: 'PLL',
+        visualization: '2D-LL',
+        recognition: seed.recognition,
+        difficulty: seed.difficulty,
+        tags: seed.tags,
+      },
+      { upsert: true, setDefaultsOnInsert: true },
+    );
+  }
+}
+
+async function main() {
+  await connectDb();
+  console.log('Connected to MongoDB');
+
+  await seedMethods();
+  await seedPllStage();
+  await seedPllCases();
+
+  console.log(`Seeded 2 methods, 1 stage, ${PLL_CASES.length} PLL cases.`);
+
+  await mongoose.disconnect();
+}
+
+main().catch((err) => {
+  console.error('Seed failed:', err);
+  process.exit(1);
+});

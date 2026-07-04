@@ -1,4 +1,4 @@
-import type { LocalizedString } from './locale';
+import type { LocalizedString } from './locale.js';
 
 export type Stickering = 'OLL' | 'PLL' | 'F2L' | 'Cross' | 'full';
 

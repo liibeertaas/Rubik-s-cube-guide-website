@@ -1,2 +1,2 @@
-export * from './locale';
-export * from './cube';
+export * from './locale.js';
+export * from './cube.js';
