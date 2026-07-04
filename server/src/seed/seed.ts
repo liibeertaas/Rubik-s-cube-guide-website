@@ -4,6 +4,8 @@ import { invertAlg } from '../lib/cubeAlg.js';
 import { AlgCaseModel } from '../models/AlgCase.js';
 import { MethodModel } from '../models/Method.js';
 import { StageModel } from '../models/Stage.js';
+import { CFOP_STAGES } from './cfopStages.js';
+import { F2L_CASES } from './f2lData.js';
 import { LBL_CASES, LBL_STAGES } from './lblData.js';
 import { PLL_CASES } from './pllData.js';
 
@@ -86,6 +88,43 @@ async function seedPllCases() {
   }
 }
 
+async function seedCfopStages() {
+  for (const stage of CFOP_STAGES) {
+    await StageModel.findOneAndUpdate(
+      { methodSlug: 'cfop', slug: stage.slug },
+      { methodSlug: 'cfop', ...stage },
+      { upsert: true, setDefaultsOnInsert: true },
+    );
+  }
+}
+
+async function seedF2lCases() {
+  for (const [index, seed] of F2L_CASES.entries()) {
+    const setupAlg = await invertAlg(seed.alg);
+
+    await AlgCaseModel.findOneAndUpdate(
+      { caseId: seed.caseId },
+      {
+        methodSlug: 'cfop',
+        stageSlug: 'f2l',
+        group: 'F2L',
+        caseId: seed.caseId,
+        name: seed.name,
+        order: index + 1,
+        algs: [{ notation: seed.alg, isRecommended: true }],
+        setupAlg,
+        setupAnchor: 'end',
+        stickering: 'LS',
+        visualization: '3D',
+        recognition: seed.recognition,
+        difficulty: seed.difficulty,
+        tags: seed.tags,
+      },
+      { upsert: true, setDefaultsOnInsert: true },
+    );
+  }
+}
+
 async function seedLblStages() {
   for (const stage of LBL_STAGES) {
     await StageModel.findOneAndUpdate(
@@ -135,12 +174,14 @@ async function main() {
   await seedMethods();
   await seedPllStage();
   await seedPllCases();
+  await seedCfopStages();
+  await seedF2lCases();
   await seedLblStages();
   await seedLblCases();
 
-  console.log(
-    `Seeded 2 methods, ${1 + LBL_STAGES.length} stages, ${PLL_CASES.length + LBL_CASES.length} cases.`,
-  );
+  const totalStages = 1 + CFOP_STAGES.length + LBL_STAGES.length;
+  const totalCases = PLL_CASES.length + F2L_CASES.length + LBL_CASES.length;
+  console.log(`Seeded 2 methods, ${totalStages} stages, ${totalCases} cases.`);
 
   await mongoose.disconnect();
 }

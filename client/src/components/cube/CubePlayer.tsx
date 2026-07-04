@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { TwistyPlayer as TwistyPlayerInstance } from 'cubing/twisty';
 
-export type CubeStickering = 'OLL' | 'PLL' | 'F2L' | 'Cross' | 'full';
+export type CubeStickering = 'OLL' | 'PLL' | 'F2L' | 'LS' | 'Cross' | 'full';
 export type CubeVisualization = '3D' | '2D-LL';
 export type CubeSetupAnchor = 'start' | 'end';
 export type CubeBackView = 'none' | 'top-right' | 'side-by-side';
@@ -47,8 +47,30 @@ export function CubePlayer({
   const containerRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<TwistyPlayerInstance | null>(null);
   const [ready, setReady] = useState(false);
+  const [inView, setInView] = useState(false);
+
+  // Grids can list dozens of cases at once; browsers cap concurrent WebGL
+  // contexts (~16), so only mount the real player once its card is
+  // actually scrolled into view instead of all at once.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
+    if (!inView) return;
     let cancelled = false;
 
     import('cubing/twisty').then(({ TwistyPlayer }) => {
@@ -80,10 +102,10 @@ export function CubePlayer({
       playerRef.current = null;
       setReady(false);
     };
-    // Player is created once per mount; prop changes after that are pushed
-    // via the setters below instead of tearing down the WebGL context.
+    // Player is created once `inView` flips true; prop changes after that are
+    // pushed via the setters below instead of tearing down the WebGL context.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [inView]);
 
   useEffect(() => {
     if (playerRef.current) playerRef.current.alg = alg;

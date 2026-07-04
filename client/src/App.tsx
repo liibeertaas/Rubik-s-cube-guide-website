@@ -1,22 +1,15 @@
 import { lazy, Suspense } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import { HomePage } from '@/pages/HomePage';
-import { MethodPlaceholderPage } from '@/pages/MethodPlaceholderPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { LocaleLayout } from '@/routes/LocaleLayout';
 import { LocaleRedirect } from '@/routes/LocaleRedirect';
 
-const LblOverviewPage = lazy(() =>
-  import('@/pages/LblOverviewPage').then((m) => ({ default: m.LblOverviewPage })),
+const MethodOverviewPage = lazy(() =>
+  import('@/pages/MethodOverviewPage').then((m) => ({ default: m.MethodOverviewPage })),
 );
-const LblStagePage = lazy(() => import('@/pages/LblStagePage').then((m) => ({ default: m.LblStagePage })));
+const StagePage = lazy(() => import('@/pages/StagePage').then((m) => ({ default: m.StagePage })));
 const CubeDevPage = lazy(() => import('@/pages/dev/CubeDevPage').then((m) => ({ default: m.CubeDevPage })));
-
-function CfopPlaceholder() {
-  const { t } = useTranslation();
-  return <MethodPlaceholderPage title={t('nav.cfop')} />;
-}
 
 export function App() {
   return (
@@ -26,9 +19,8 @@ export function App() {
           <Route path="/" element={<LocaleRedirect />} />
           <Route path="/:locale" element={<LocaleLayout />}>
             <Route index element={<HomePage />} />
-            <Route path="3x3/lbl" element={<LblOverviewPage />} />
-            <Route path="3x3/lbl/:stageSlug" element={<LblStagePage />} />
-            <Route path="3x3/cfop" element={<CfopPlaceholder />} />
+            <Route path="3x3/:methodSlug" element={<MethodOverviewPage />} />
+            <Route path="3x3/:methodSlug/:stageSlug" element={<StagePage />} />
             <Route path="dev/cube" element={<CubeDevPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

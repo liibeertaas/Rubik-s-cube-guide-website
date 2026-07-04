@@ -146,7 +146,7 @@ export const LBL_CASES: LblCaseSeed[] = [
     group: 'F2L-Edge',
     name: { uk: 'Ребро вправо', en: 'Edge to the right' },
     alg: "U R U' R' U' F' U F",
-    stickering: 'F2L',
+    stickering: 'LS',
     visualization: '3D',
     recognition: {
       uk: 'Бокова наліпка ребра дивиться вперед і збігається з переднім центром — ребро йде у слот праворуч.',
@@ -161,7 +161,7 @@ export const LBL_CASES: LblCaseSeed[] = [
     group: 'F2L-Edge',
     name: { uk: 'Ребро вліво', en: 'Edge to the left' },
     alg: "U' L' U L U F U' F'",
-    stickering: 'F2L',
+    stickering: 'LS',
     visualization: '3D',
     recognition: {
       uk: 'Дзеркальний випадок: ребро йде у слот ліворуч.',

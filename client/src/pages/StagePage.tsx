@@ -5,25 +5,38 @@ import { Link, useParams } from 'react-router-dom';
 import type { Locale } from '@cubic/shared';
 import { CaseCard } from '@/components/cube/CaseCard';
 import { getCases, getMethodStages, getStage, type LocalizedAlgCase, type LocalizedStage } from '@/lib/api';
+import { NotFoundPage } from '@/pages/NotFoundPage';
 
-export function LblStagePage() {
+export function StagePage() {
   const { t } = useTranslation();
-  const { locale = 'uk', stageSlug = '' } = useParams<{ locale: Locale; stageSlug: string }>();
+  const {
+    locale = 'uk',
+    methodSlug = '',
+    stageSlug = '',
+  } = useParams<{ locale: Locale; methodSlug: string; stageSlug: string }>();
 
   const [stage, setStage] = useState<LocalizedStage>();
   const [allStages, setAllStages] = useState<LocalizedStage[]>();
   const [cases, setCases] = useState<LocalizedAlgCase[]>();
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     setStage(undefined);
     setCases(undefined);
-    getStage('lbl', stageSlug, locale).then(setStage);
-    getCases({ method: 'lbl', stage: stageSlug, lang: locale, limit: 50 }).then((res) => setCases(res.data));
-  }, [locale, stageSlug]);
+    setNotFound(false);
+    getStage(methodSlug, stageSlug, locale)
+      .catch(() => setNotFound(true))
+      .then((s) => s && setStage(s));
+    getCases({ method: methodSlug, stage: stageSlug, lang: locale, limit: 50 }).then((res) => setCases(res.data));
+  }, [locale, methodSlug, stageSlug]);
 
   useEffect(() => {
-    getMethodStages('lbl', locale).then(setAllStages);
-  }, [locale]);
+    getMethodStages(methodSlug, locale).then(setAllStages);
+  }, [locale, methodSlug]);
+
+  if (notFound) {
+    return <NotFoundPage />;
+  }
 
   if (!stage) {
     return <p className="py-8 text-muted">{t('stage.loading')}</p>;
@@ -35,7 +48,7 @@ export function LblStagePage() {
 
   return (
     <section className="py-8">
-      <Link to={`/${locale}/3x3/lbl`} className="text-sm text-muted hover:text-text">
+      <Link to={`/${locale}/3x3/${methodSlug}`} className="text-sm text-muted hover:text-text">
         ← {t('stage.back')}
       </Link>
 
@@ -69,14 +82,14 @@ export function LblStagePage() {
 
       <div className="mt-10 flex items-center justify-between border-t border-border pt-6 text-sm">
         {prevStage ? (
-          <Link to={`/${locale}/3x3/lbl/${prevStage.slug}`} className="text-muted hover:text-text">
+          <Link to={`/${locale}/3x3/${methodSlug}/${prevStage.slug}`} className="text-muted hover:text-text">
             ← {t('stage.prev')}: {prevStage.title}
           </Link>
         ) : (
           <span />
         )}
         {nextStage && (
-          <Link to={`/${locale}/3x3/lbl/${nextStage.slug}`} className="text-right text-muted hover:text-text">
+          <Link to={`/${locale}/3x3/${methodSlug}/${nextStage.slug}`} className="text-right text-muted hover:text-text">
             {t('stage.next')}: {nextStage.title} →
           </Link>
         )}

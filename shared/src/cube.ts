@@ -1,6 +1,14 @@
 import type { LocalizedString } from './locale.js';
 
-export type Stickering = 'OLL' | 'PLL' | 'F2L' | 'Cross' | 'full';
+/**
+ * `F2L` shows all four F2L slots at full brightness (only the last layer is
+ * hidden) — right for an "overview" shot of the first two layers, but wrong
+ * for a single-pair case: inverting a pair's algorithm from a solved cube
+ * disturbs other slots too, and `F2L` would show that as visible errors.
+ * `LS` ("last slot") dims the rest of F2L and highlights only the
+ * front-right slot, which is what individual F2L case cards should use.
+ */
+export type Stickering = 'OLL' | 'PLL' | 'F2L' | 'LS' | 'Cross' | 'full';
 
 export type Visualization = '3D' | '2D-LL';
 
