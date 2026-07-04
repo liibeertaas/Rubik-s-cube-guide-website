@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@cubic/shared": "*",
+    "cubing": "^0.63.3",
     "i18next": "^23.16.5",
     "i18next-browser-languagedetector": "^8.0.0",
     "react": "^18.3.1",

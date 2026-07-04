@@ -9,6 +9,14 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src'),
     },
   },
+  // cubing.js ships a worker chunk using top-level await, which requires an
+  // esbuild/rollup target that supports it (below es2022 fails to pre-bundle).
+  optimizeDeps: {
+    esbuildOptions: { target: 'es2022' },
+  },
+  build: {
+    target: 'es2022',
+  },
   server: {
     port: 5173,
     proxy: {
