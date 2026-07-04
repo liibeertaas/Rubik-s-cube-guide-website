@@ -26,5 +26,19 @@
   },
   "footer": {
     "notationHint": "Algorithm notation is language-neutral (R, U, F, ...)"
+  },
+  "method": {
+    "stagesHeading": "Stages",
+    "step": "Step {{order}}"
+  },
+  "stage": {
+    "back": "All stages",
+    "theory": "Theory",
+    "practice": "Practice",
+    "tips": "Tip",
+    "noCases": "This stage has no fixed algorithms — solve it intuitively, based on the theory above.",
+    "prev": "Previous stage",
+    "next": "Next stage",
+    "loading": "Loading..."
   }
 }

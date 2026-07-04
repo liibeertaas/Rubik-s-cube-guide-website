@@ -4,6 +4,7 @@ import { invertAlg } from '../lib/cubeAlg.js';
 import { AlgCaseModel } from '../models/AlgCase.js';
 import { MethodModel } from '../models/Method.js';
 import { StageModel } from '../models/Stage.js';
+import { LBL_CASES, LBL_STAGES } from './lblData.js';
 import { PLL_CASES } from './pllData.js';
 
 async function seedMethods() {
@@ -85,6 +86,48 @@ async function seedPllCases() {
   }
 }
 
+async function seedLblStages() {
+  for (const stage of LBL_STAGES) {
+    await StageModel.findOneAndUpdate(
+      { methodSlug: 'lbl', slug: stage.slug },
+      { methodSlug: 'lbl', ...stage },
+      { upsert: true, setDefaultsOnInsert: true },
+    );
+  }
+}
+
+async function seedLblCases() {
+  const orderByStage = new Map<string, number>();
+
+  for (const seed of LBL_CASES) {
+    const order = (orderByStage.get(seed.stageSlug) ?? 0) + 1;
+    orderByStage.set(seed.stageSlug, order);
+
+    const setupAlg = seed.setupAlg ?? (await invertAlg(seed.alg));
+
+    await AlgCaseModel.findOneAndUpdate(
+      { caseId: seed.caseId },
+      {
+        methodSlug: 'lbl',
+        stageSlug: seed.stageSlug,
+        group: seed.group,
+        caseId: seed.caseId,
+        name: seed.name,
+        order,
+        algs: [{ notation: seed.alg, isRecommended: true }],
+        setupAlg,
+        setupAnchor: 'end',
+        stickering: seed.stickering,
+        visualization: seed.visualization,
+        recognition: seed.recognition,
+        difficulty: seed.difficulty,
+        tags: seed.tags,
+      },
+      { upsert: true, setDefaultsOnInsert: true },
+    );
+  }
+}
+
 async function main() {
   await connectDb();
   console.log('Connected to MongoDB');
@@ -92,8 +135,12 @@ async function main() {
   await seedMethods();
   await seedPllStage();
   await seedPllCases();
+  await seedLblStages();
+  await seedLblCases();
 
-  console.log(`Seeded 2 methods, 1 stage, ${PLL_CASES.length} PLL cases.`);
+  console.log(
+    `Seeded 2 methods, ${1 + LBL_STAGES.length} stages, ${PLL_CASES.length + LBL_CASES.length} cases.`,
+  );
 
   await mongoose.disconnect();
 }
