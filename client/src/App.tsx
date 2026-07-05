@@ -11,6 +11,9 @@ const MethodOverviewPage = lazy(() =>
 const StagePage = lazy(() => import('@/pages/StagePage').then((m) => ({ default: m.StagePage })));
 const TrainerPage = lazy(() => import('@/pages/TrainerPage').then((m) => ({ default: m.TrainerPage })));
 const CubeDevPage = lazy(() => import('@/pages/dev/CubeDevPage').then((m) => ({ default: m.CubeDevPage })));
+const LoginPage = lazy(() => import('@/pages/LoginPage').then((m) => ({ default: m.LoginPage })));
+const RegisterPage = lazy(() => import('@/pages/RegisterPage').then((m) => ({ default: m.RegisterPage })));
+const StatsPage = lazy(() => import('@/pages/StatsPage').then((m) => ({ default: m.StatsPage })));
 
 export function App() {
   return (
@@ -24,6 +27,9 @@ export function App() {
             <Route path="3x3/:methodSlug/:stageSlug" element={<StagePage />} />
             <Route path="3x3/:methodSlug/:stageSlug/trainer" element={<TrainerPage />} />
             <Route path="dev/cube" element={<CubeDevPage />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="register" element={<RegisterPage />} />
+            <Route path="progress" element={<StatsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

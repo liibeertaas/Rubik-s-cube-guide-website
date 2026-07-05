@@ -54,5 +54,25 @@
     "restart": "Start over",
     "allSeen": "You've seen every case! You can start over.",
     "noCases": "This stage has no cases to train on."
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "loginCta": "Log in",
+    "registerCta": "Sign up",
+    "logoutCta": "Log out",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "genericError": "Something went wrong. Please try again.",
+    "markLearned": "Learned",
+    "markLearnedAria": "Mark case as learned",
+    "progressLink": "My progress"
+  },
+  "stats": {
+    "title": "My progress",
+    "signInPrompt": "Sign in to save your progress on learned cases.",
+    "overall": "{{learned}} of {{total}} cases learned",
+    "byMethod": "By method",
+    "byStage": "By stage"
   }
 }

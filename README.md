@@ -45,12 +45,17 @@ docker compose up --build
 | `server/.env` | `PORT` | Порт Express (дефолт 4000) |
 | `server/.env` | `MONGO_URI` | Рядок підключення MongoDB |
 | `server/.env` | `CLIENT_URL` | Origin клієнта для CORS |
+| `server/.env` | `JWT_SECRET` | **Обов'язково в production.** Секрет для підпису auth-токенів (`openssl rand -base64 48`). Без нього — небезпечний dev-дефолт із попередженням у консолі |
 | `client/.env` | `VITE_API_BASE_URL` | Лише якщо API на іншому origin, ніж клієнт (build-time) |
 
 **Якщо клієнт і сервер деплояться окремо** (напр. клієнт на Vercel/Netlify, сервер на Render/Railway): встанови `VITE_API_BASE_URL` на повний URL API під час білду клієнта, і `CLIENT_URL` на сервері — на origin клієнта.
 
 **SEO-ендпоінти** (сервер): `GET /sitemap.xml` (генерується з БД, з hreflang-альтернативами uk/en), `GET /robots.txt`.
 
+## Акаунти й прогрес
+
+Реєстрація/логін (`/api/auth/*`) — JWT у httpOnly-кукі (`SameSite=Lax`), паролі хешуються bcrypt-ом. Прогрес вивчення (`/api/progress/*`) — які кейси користувач позначив як вивчені, плюс агрегована статистика за методом/етапом. Кожна значуща дія (реєстрація, логін, невдалий логін, зміна прогресу) пише запис в `AuditLog`.
+
 ## Статус
 
-Фази 0–6 (каркас, CubePlayer, дата-модель+API, LBL, CFOP Cross+F2L, OLL+PLL+тренажер, полірування) — завершено. Дивись бриф проєкту для повної дорожньої карти.
+Фази 0–7 (каркас, CubePlayer, дата-модель+API, LBL, CFOP Cross+F2L, OLL+PLL+тренажер, полірування, акаунти й прогрес) — завершено. Дивись бриф проєкту для повної дорожньої карти.

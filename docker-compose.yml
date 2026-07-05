@@ -14,6 +14,9 @@ services:
       PORT: 4000
       MONGO_URI: mongodb://mongo:27017/cubic
       CLIENT_URL: http://localhost:8080
+      # Override with a real secret for anything beyond local testing:
+      # openssl rand -base64 48
+      JWT_SECRET: ${JWT_SECRET:-dev-only-insecure-secret-do-not-use-in-production}
     ports:
       - '4000:4000'
     depends_on:

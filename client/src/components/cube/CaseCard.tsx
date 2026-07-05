@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { LocalizedAlgCase } from '@/lib/api';
 import { CubePlayer } from './CubePlayer';
 
@@ -10,7 +11,15 @@ function DifficultyDots({ level }: { level: number }) {
   );
 }
 
-export function CaseCard({ algCase }: { algCase: LocalizedAlgCase }) {
+export interface CaseCardProps {
+  algCase: LocalizedAlgCase;
+  /** Omit entirely to hide the "learned" toggle (e.g. when signed out). */
+  learned?: boolean;
+  onToggleLearned?: () => void;
+}
+
+export function CaseCard({ algCase, learned, onToggleLearned }: CaseCardProps) {
+  const { t } = useTranslation();
   const recommended = algCase.algs.find((a) => a.isRecommended) ?? algCase.algs[0];
 
   return (
@@ -32,6 +41,23 @@ export function CaseCard({ algCase }: { algCase: LocalizedAlgCase }) {
       </div>
       <p className="alg-notation mt-1 break-words text-sm text-muted">{recommended.notation}</p>
       <p className="mt-2 text-sm text-muted">{algCase.recognition}</p>
+
+      {onToggleLearned && (
+        <button
+          type="button"
+          onClick={onToggleLearned}
+          aria-pressed={!!learned}
+          aria-label={t('auth.markLearnedAria')}
+          className="mt-3 self-start rounded-full border px-3 py-1 text-xs font-medium transition-colors"
+          style={
+            learned
+              ? { background: 'var(--accent)', color: 'var(--accent-contrast)', borderColor: 'var(--accent)' }
+              : { borderColor: 'var(--border)', color: 'var(--muted)' }
+          }
+        >
+          {learned ? `✓ ${t('auth.markLearned')}` : t('auth.markLearned')}
+        </button>
+      )}
     </div>
   );
 }

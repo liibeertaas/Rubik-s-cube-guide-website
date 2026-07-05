@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { SUPPORTED_LOCALES, type Locale } from '@cubic/shared';
+import { useAuth } from '@/lib/auth';
 import { useTheme } from '@/lib/theme';
 
 function SunIcon() {
@@ -36,6 +37,7 @@ function MenuIcon({ open }: { open: boolean }) {
 export function Header() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
+  const { user, logout } = useAuth();
   const { locale = 'uk' } = useParams<{ locale: Locale }>();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -57,6 +59,26 @@ export function Header() {
     </>
   );
 
+  const authLinks = user ? (
+    <>
+      <Link to={`/${locale}/progress`} className="hover:text-text">
+        {t('auth.progressLink')}
+      </Link>
+      <button type="button" onClick={() => logout()} className="text-left hover:text-text">
+        {t('auth.logoutCta')}
+      </button>
+    </>
+  ) : (
+    <>
+      <Link to={`/${locale}/login`} className="hover:text-text">
+        {t('auth.loginCta')}
+      </Link>
+      <Link to={`/${locale}/register`} className="hover:text-text">
+        {t('auth.registerCta')}
+      </Link>
+    </>
+  );
+
   return (
     <header className="border-b border-border bg-surface">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
@@ -74,7 +96,11 @@ export function Header() {
           <span className="font-heading text-lg font-semibold tracking-tight">{t('site.title')}</span>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-sm font-medium text-muted sm:flex">{navLinks}</nav>
+        <nav className="hidden items-center gap-6 text-sm font-medium text-muted sm:flex">
+          {navLinks}
+          <span className="h-4 w-px" style={{ background: 'var(--border)' }} aria-hidden />
+          {authLinks}
+        </nav>
 
         <div className="flex items-center gap-2">
           <div className="flex overflow-hidden rounded-full border border-border text-xs font-medium">
@@ -119,6 +145,8 @@ export function Header() {
       {menuOpen && (
         <nav className="flex flex-col gap-1 border-t border-border px-4 py-3 text-sm font-medium text-muted sm:hidden">
           {navLinks}
+          <span className="my-1 h-px w-full" style={{ background: 'var(--border)' }} aria-hidden />
+          {authLinks}
         </nav>
       )}
     </header>

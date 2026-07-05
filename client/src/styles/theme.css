@@ -21,6 +21,7 @@
   --accent: #a8461c;
   --accent-contrast: #fff8f2;
   --border: #e7e2d8;
+  --danger: #b91c1c;
 }
 
 :root[data-theme='dark'] {
@@ -32,6 +33,7 @@
   --accent: #f0904d;
   --accent-contrast: #1c1006;
   --border: #322d24;
+  --danger: #f87171;
 }
 
 html,
