@@ -59,7 +59,18 @@
     "restart": "Start over",
     "allSeen": "You've seen every case! You can start over.",
     "noCases": "This stage has no cases to train on.",
-    "shortcutsHint": "Space — hint/algorithm · Enter — next"
+    "shortcutsHint": "Space — hint/algorithm · Enter — next",
+    "shortcutsHintSrs": "Space — hint/algorithm · 1 — again · 2 — hard · 3 — good",
+    "modeAll": "All",
+    "modeUnlearned": "Unlearned",
+    "modeDue": "Review",
+    "gradeAgain": "Again",
+    "gradeHard": "Hard",
+    "gradeGood": "Good",
+    "allLearnedInStage": "Every case in this stage is marked learned — switch to \"All\" to keep practicing.",
+    "noDue": "Nothing due for review. Practice in another mode and grade cases — they'll show up here on schedule.",
+    "nextDueAt": "Next review: {{when}}",
+    "signInForSrs": "Sign in to train with spaced repetition and filter unlearned cases."
   },
   "auth": {
     "email": "Email",

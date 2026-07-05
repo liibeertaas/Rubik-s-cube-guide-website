@@ -1,4 +1,4 @@
-import type { Locale, ProgressStatsDTO, UserDTO } from '@cubic/shared';
+import type { Locale, ProgressStatsDTO, ReviewGrade, ReviewStateDTO, UserDTO } from '@cubic/shared';
 import type { CubeSetupAnchor, CubeStickering, CubeVisualization } from '@/components/cube/CubePlayer';
 
 // Same-origin '/api' works when the client is served behind the same
@@ -137,4 +137,15 @@ export function setCaseLearned(caseId: string, learned: boolean) {
 
 export function getProgressStats() {
   return request<ProgressStatsDTO>('/progress/stats');
+}
+
+export function getReviews() {
+  return request<{ reviews: ReviewStateDTO[] }>('/progress/reviews');
+}
+
+export function submitReview(caseId: string, grade: ReviewGrade) {
+  return request<ReviewStateDTO>(`/progress/${caseId}/review`, {
+    method: 'POST',
+    body: JSON.stringify({ grade }),
+  });
 }
