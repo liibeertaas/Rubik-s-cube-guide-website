@@ -9,6 +9,7 @@ const MethodOverviewPage = lazy(() =>
   import('@/pages/MethodOverviewPage').then((m) => ({ default: m.MethodOverviewPage })),
 );
 const StagePage = lazy(() => import('@/pages/StagePage').then((m) => ({ default: m.StagePage })));
+const TrainerPage = lazy(() => import('@/pages/TrainerPage').then((m) => ({ default: m.TrainerPage })));
 const CubeDevPage = lazy(() => import('@/pages/dev/CubeDevPage').then((m) => ({ default: m.CubeDevPage })));
 
 export function App() {
@@ -21,6 +22,7 @@ export function App() {
             <Route index element={<HomePage />} />
             <Route path="3x3/:methodSlug" element={<MethodOverviewPage />} />
             <Route path="3x3/:methodSlug/:stageSlug" element={<StagePage />} />
+            <Route path="3x3/:methodSlug/:stageSlug/trainer" element={<TrainerPage />} />
             <Route path="dev/cube" element={<CubeDevPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

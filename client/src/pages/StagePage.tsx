@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ReactMarkdown from 'react-markdown';
 import { Link, useParams } from 'react-router-dom';
 import type { Locale } from '@cubic/shared';
 import { CaseCard } from '@/components/cube/CaseCard';
+import { CaseFilters, filterCasesByTags, getFilterableTags } from '@/components/cube/CaseFilters';
 import { getCases, getMethodStages, getStage, type LocalizedAlgCase, type LocalizedStage } from '@/lib/api';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
@@ -19,20 +20,25 @@ export function StagePage() {
   const [allStages, setAllStages] = useState<LocalizedStage[]>();
   const [cases, setCases] = useState<LocalizedAlgCase[]>();
   const [notFound, setNotFound] = useState(false);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
   useEffect(() => {
     setStage(undefined);
     setCases(undefined);
     setNotFound(false);
+    setSelectedTags([]);
     getStage(methodSlug, stageSlug, locale)
       .catch(() => setNotFound(true))
       .then((s) => s && setStage(s));
-    getCases({ method: methodSlug, stage: stageSlug, lang: locale, limit: 50 }).then((res) => setCases(res.data));
+    getCases({ method: methodSlug, stage: stageSlug, lang: locale, limit: 100 }).then((res) => setCases(res.data));
   }, [locale, methodSlug, stageSlug]);
 
   useEffect(() => {
     getMethodStages(methodSlug, locale).then(setAllStages);
   }, [locale, methodSlug]);
+
+  const filterableTags = useMemo(() => getFilterableTags(cases ?? []), [cases]);
+  const filteredCases = useMemo(() => filterCasesByTags(cases ?? [], selectedTags), [cases, selectedTags]);
 
   if (notFound) {
     return <NotFoundPage />;
@@ -68,16 +74,35 @@ export function StagePage() {
         {stage.tips}
       </div>
 
-      <h2 className="mt-10 font-heading text-xl font-semibold">{t('stage.practice')}</h2>
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-heading text-xl font-semibold">{t('stage.practice')}</h2>
+        {cases && cases.length > 0 && (
+          <Link
+            to={`/${locale}/3x3/${methodSlug}/${stageSlug}/trainer`}
+            className="rounded-full px-4 py-1.5 text-sm font-semibold transition-opacity hover:opacity-90"
+            style={{ background: 'var(--accent)', color: 'var(--accent-contrast)' }}
+          >
+            {t('stage.trainerCta')}
+          </Link>
+        )}
+      </div>
 
       {cases && cases.length === 0 && <p className="mt-3 text-muted">{t('stage.noCases')}</p>}
 
       {cases && cases.length > 0 && (
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {cases.map((c) => (
-            <CaseCard key={c.caseId} algCase={c} />
-          ))}
-        </div>
+        <>
+          {filterableTags.length > 0 && (
+            <div className="mt-4">
+              <CaseFilters tags={filterableTags} selected={selectedTags} onChange={setSelectedTags} />
+            </div>
+          )}
+          <p className="mt-3 text-sm text-muted">{t('stage.caseCount', { count: filteredCases.length })}</p>
+          <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredCases.map((c) => (
+              <CaseCard key={c.caseId} algCase={c} />
+            ))}
+          </div>
+        </>
       )}
 
       <div className="mt-10 flex items-center justify-between border-t border-border pt-6 text-sm">

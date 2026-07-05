@@ -35,4 +35,17 @@ export const CFOP_STAGES: CfopStageSeed[] = [
       en: 'Learn the 4 basic cases first (pair already connected) — they cover a large share of real scrambles. Add the advanced cases gradually.',
     },
   },
+  {
+    slug: 'oll',
+    order: 3,
+    title: { uk: 'OLL — орієнтація останнього шару', en: 'OLL — Orient Last Layer' },
+    theory: {
+      uk: '## OLL\n\nПісля F2L весь останній шар потрібно зорієнтувати так, щоб він став суцільно жовтим — одним алгоритмом, незалежно від того, як переставлені кути й ребра (перестановку виправить наступний крок, PLL). Існує 57 випадків OLL.\n\nНайважливіші 7 із них (коли жовтий хрест уже готовий, залишилось лише розвернути кути) варто вивчити першими — вони трапляються найчастіше і є будівельними блоками для розуміння решти.\n\nБагато хто починає з "2-Look OLL" — спрощеного підходу у два алгоритми (спершу зорієнтувати ребра, потім окремо кути), а до повних 57 переходить поступово.',
+      en: '## OLL\n\nAfter F2L, the entire last layer needs to be oriented so it turns solid yellow — with one algorithm, regardless of how the corners and edges end up permuted (the next step, PLL, fixes that). There are 57 OLL cases.\n\nThe most important 7 (when the yellow cross is already done and only the corners need turning) are worth learning first — they come up the most often and are the building blocks for understanding the rest.\n\nMany cubers start with "2-Look OLL" — a simplified two-algorithm approach (orient edges first, then corners separately) — and move to the full 57 gradually.',
+    },
+    tips: {
+      uk: 'Групуй за формою (крапка, лінія, риба, кутик тощо) — це набагато легше запам\'ятати, ніж довільний список із 57 номерів.',
+      en: "Group by shape (dot, line, fish, L-shape, etc.) — much easier to remember than a raw list of 57 numbers.",
+    },
+  },
 ];

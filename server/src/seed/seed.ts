@@ -7,6 +7,7 @@ import { StageModel } from '../models/Stage.js';
 import { CFOP_STAGES } from './cfopStages.js';
 import { F2L_CASES } from './f2lData.js';
 import { LBL_CASES, LBL_STAGES } from './lblData.js';
+import { OLL_CASES } from './ollData.js';
 import { PLL_CASES } from './pllData.js';
 
 async function seedMethods() {
@@ -125,6 +126,33 @@ async function seedF2lCases() {
   }
 }
 
+async function seedOllCases() {
+  for (const [index, seed] of OLL_CASES.entries()) {
+    const setupAlg = await invertAlg(seed.alg);
+
+    await AlgCaseModel.findOneAndUpdate(
+      { caseId: seed.caseId },
+      {
+        methodSlug: 'cfop',
+        stageSlug: 'oll',
+        group: 'OLL',
+        caseId: seed.caseId,
+        name: seed.name,
+        order: index + 1,
+        algs: [{ notation: seed.alg, isRecommended: true }],
+        setupAlg,
+        setupAnchor: 'end',
+        stickering: 'OLL',
+        visualization: '2D-LL',
+        recognition: seed.recognition,
+        difficulty: seed.difficulty,
+        tags: seed.tags,
+      },
+      { upsert: true, setDefaultsOnInsert: true },
+    );
+  }
+}
+
 async function seedLblStages() {
   for (const stage of LBL_STAGES) {
     await StageModel.findOneAndUpdate(
@@ -176,11 +204,12 @@ async function main() {
   await seedPllCases();
   await seedCfopStages();
   await seedF2lCases();
+  await seedOllCases();
   await seedLblStages();
   await seedLblCases();
 
   const totalStages = 1 + CFOP_STAGES.length + LBL_STAGES.length;
-  const totalCases = PLL_CASES.length + F2L_CASES.length + LBL_CASES.length;
+  const totalCases = PLL_CASES.length + F2L_CASES.length + OLL_CASES.length + LBL_CASES.length;
   console.log(`Seeded 2 methods, ${totalStages} stages, ${totalCases} cases.`);
 
   await mongoose.disconnect();

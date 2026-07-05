@@ -39,6 +39,20 @@
     "noCases": "This stage has no fixed algorithms — solve it intuitively, based on the theory above.",
     "prev": "Previous stage",
     "next": "Next stage",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "filtersAll": "All",
+    "trainerCta": "Trainer →",
+    "caseCount": "{{count}} cases"
+  },
+  "trainer": {
+    "title": "Trainer",
+    "back": "← Back to stage",
+    "progress": "{{seen}}/{{total}} seen",
+    "showHint": "Show hint",
+    "showAlgorithm": "Show algorithm",
+    "next": "Next case",
+    "restart": "Start over",
+    "allSeen": "You've seen every case! You can start over.",
+    "noCases": "This stage has no cases to train on."
   }
 }
