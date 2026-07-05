@@ -6,6 +6,7 @@ import type { Locale } from '@cubic/shared';
 import { CaseCard } from '@/components/cube/CaseCard';
 import { CaseFilters, filterCasesByTags, getFilterableTags } from '@/components/cube/CaseFilters';
 import { getCases, getMethodStages, getStage, type LocalizedAlgCase, type LocalizedStage } from '@/lib/api';
+import { excerptFromMarkdown, useSeo } from '@/lib/useSeo';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 export function StagePage() {
@@ -39,6 +40,11 @@ export function StagePage() {
 
   const filterableTags = useMemo(() => getFilterableTags(cases ?? []), [cases]);
   const filteredCases = useMemo(() => filterCasesByTags(cases ?? [], selectedTags), [cases, selectedTags]);
+
+  useSeo(
+    stage ? `${stage.title} — ${t('site.title')}` : t('site.title'),
+    stage ? excerptFromMarkdown(stage.theory) : undefined,
+  );
 
   if (notFound) {
     return <NotFoundPage />;

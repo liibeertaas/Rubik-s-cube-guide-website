@@ -1,7 +1,10 @@
 import type { Locale } from '@cubic/shared';
 import type { CubeSetupAnchor, CubeStickering, CubeVisualization } from '@/components/cube/CubePlayer';
 
-const API_BASE = '/api';
+// Same-origin '/api' works when the client is served behind the same
+// reverse proxy as the API (the dev server proxies it; see vite.config.ts).
+// Set VITE_API_BASE_URL at build time if the API lives on a different origin.
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? '/api';
 
 export interface LocalizedAlgVariant {
   notation: string;

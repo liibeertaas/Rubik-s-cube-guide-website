@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import type { Locale } from '@cubic/shared';
 import { CubePlayer } from '@/components/cube/CubePlayer';
 import { getCases, getStage, type LocalizedAlgCase, type LocalizedStage } from '@/lib/api';
+import { useSeo } from '@/lib/useSeo';
 
 function pickRandom<T>(items: T[]): T {
   return items[Math.floor(Math.random() * items.length)];
@@ -39,6 +40,8 @@ export function TrainerPage() {
       setSeenIds(new Set([first.caseId]));
     }
   }, [cases, current]);
+
+  useSeo(`${t('trainer.title')}${stage ? `: ${stage.title}` : ''} — ${t('site.title')}`);
 
   function next() {
     if (!cases || cases.length === 0) return;

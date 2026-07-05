@@ -18,7 +18,7 @@
   --surface-raised: #ffffff;
   --text: #1c1a17;
   --muted: #6b6560;
-  --accent: #c85a28;
+  --accent: #a8461c;
   --accent-contrast: #fff8f2;
   --border: #e7e2d8;
 }
@@ -38,6 +38,13 @@ html,
 body {
   background-color: var(--bg);
   color: var(--text);
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 body {

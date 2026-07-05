@@ -39,6 +39,7 @@ export function CaseFilters({
       <button
         type="button"
         onClick={() => onChange([])}
+        aria-pressed={selected.length === 0}
         className="rounded-full border px-3 py-1 text-xs font-medium transition-colors"
         style={
           selected.length === 0
@@ -53,6 +54,7 @@ export function CaseFilters({
           key={tag}
           type="button"
           onClick={() => toggle(tag)}
+          aria-pressed={selected.includes(tag)}
           className="rounded-full border px-3 py-1 text-xs font-medium transition-colors"
           style={
             selected.includes(tag)

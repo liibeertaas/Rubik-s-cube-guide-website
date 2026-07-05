@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import type { Locale } from '@cubic/shared';
 import { getMethod, getMethodStages, type LocalizedMethod, type LocalizedStage } from '@/lib/api';
+import { useSeo } from '@/lib/useSeo';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
 export function MethodOverviewPage() {
@@ -19,6 +20,8 @@ export function MethodOverviewPage() {
     getMethod(methodSlug, locale).catch(() => setNotFound(true)).then((m) => m && setMethod(m));
     getMethodStages(methodSlug, locale).then(setStages);
   }, [locale, methodSlug]);
+
+  useSeo(method ? `${method.name} — ${t('site.title')}` : t('site.title'), method?.summary);
 
   if (notFound) {
     return <NotFoundPage />;

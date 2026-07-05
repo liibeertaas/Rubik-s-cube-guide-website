@@ -1,9 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
+import { useSeo } from '@/lib/useSeo';
 
 export function HomePage() {
   const { t } = useTranslation();
   const { locale = 'uk' } = useParams();
+
+  useSeo(`${t('site.title')} — ${t('home.heading')}`, t('home.subheading'));
 
   return (
     <section className="flex flex-col items-start gap-6 py-8 sm:py-16">
