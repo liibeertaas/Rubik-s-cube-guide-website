@@ -42,7 +42,14 @@
     "loading": "Завантаження...",
     "filtersAll": "Усі",
     "trainerCta": "Тренажер →",
-    "caseCount": "{{count}} кейсів"
+    "caseCount_one": "{{count}} кейс",
+    "caseCount_few": "{{count}} кейси",
+    "caseCount_many": "{{count}} кейсів",
+    "caseCount_other": "{{count}} кейсів"
+  },
+  "case": {
+    "copy": "Копіювати алгоритм",
+    "copied": "Скопійовано!"
   },
   "trainer": {
     "title": "Тренажер",
@@ -53,7 +60,8 @@
     "next": "Наступний кейс",
     "restart": "Почати спочатку",
     "allSeen": "Ти переглянув усі кейси! Можеш почати спочатку.",
-    "noCases": "У цьому етапі немає кейсів для тренування."
+    "noCases": "У цьому етапі немає кейсів для тренування.",
+    "shortcutsHint": "Пробіл — підказка/алгоритм · Enter — наступний"
   },
   "auth": {
     "email": "Email",

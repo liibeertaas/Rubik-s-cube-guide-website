@@ -42,7 +42,12 @@
     "loading": "Loading...",
     "filtersAll": "All",
     "trainerCta": "Trainer →",
-    "caseCount": "{{count}} cases"
+    "caseCount_one": "{{count}} case",
+    "caseCount_other": "{{count}} cases"
+  },
+  "case": {
+    "copy": "Copy algorithm",
+    "copied": "Copied!"
   },
   "trainer": {
     "title": "Trainer",
@@ -53,7 +58,8 @@
     "next": "Next case",
     "restart": "Start over",
     "allSeen": "You've seen every case! You can start over.",
-    "noCases": "This stage has no cases to train on."
+    "noCases": "This stage has no cases to train on.",
+    "shortcutsHint": "Space — hint/algorithm · Enter — next"
   },
   "auth": {
     "email": "Email",

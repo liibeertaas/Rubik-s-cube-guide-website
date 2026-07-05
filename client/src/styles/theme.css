@@ -21,6 +21,9 @@
   --accent: #a8461c;
   --accent-contrast: #fff8f2;
   --border: #e7e2d8;
+  /* 3:1+ against bg/surface (WCAG 1.4.11) — for inputs and other controls
+     whose boundary is the only thing marking them as interactive. */
+  --border-strong: #8f8272;
   --danger: #b91c1c;
 }
 
@@ -33,6 +36,7 @@
   --accent: #f0904d;
   --accent-contrast: #1c1006;
   --border: #322d24;
+  --border-strong: #7d6d52;
   --danger: #f87171;
 }
 

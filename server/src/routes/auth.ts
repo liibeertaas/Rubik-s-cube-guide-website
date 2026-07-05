@@ -5,7 +5,7 @@ import { z } from 'zod';
 import type { UserDTO } from '@cubic/shared';
 import { env } from '../config/env.js';
 import { logAudit } from '../lib/auditLog.js';
-import { signToken } from '../lib/jwt.js';
+import { signToken, verifyToken } from '../lib/jwt.js';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { UserModel, type UserDoc } from '../models/User.js';
 
@@ -89,9 +89,14 @@ authRouter.post('/login', authLimiter, async (req, res) => {
   res.json(toUserDTO(user));
 });
 
-authRouter.post('/logout', requireAuth, async (req, res) => {
+// Deliberately not behind requireAuth: clearing a cookie is idempotent, and a
+// user whose token already expired must still be able to log out (a 401 here
+// would strand the client in a logged-in-looking state).
+authRouter.post('/logout', async (req, res) => {
+  const token = req.cookies?.token as string | undefined;
+  const payload = token ? verifyToken(token) : null;
   res.clearCookie(COOKIE_NAME);
-  await logAudit('logout', req, req.userId);
+  if (payload) await logAudit('logout', req, payload.userId);
   res.status(204).send();
 });
 

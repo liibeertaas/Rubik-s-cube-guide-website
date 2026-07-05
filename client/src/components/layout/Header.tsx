@@ -64,7 +64,16 @@ export function Header() {
       <Link to={`/${locale}/progress`} className="hover:text-text">
         {t('auth.progressLink')}
       </Link>
-      <button type="button" onClick={() => logout()} className="text-left hover:text-text">
+      <button
+        type="button"
+        onClick={() => {
+          // Logging out doesn't navigate, so the pathname-based auto-close
+          // never fires — close the mobile menu explicitly.
+          setMenuOpen(false);
+          logout();
+        }}
+        className="text-left hover:text-text"
+      >
         {t('auth.logoutCta')}
       </button>
     </>

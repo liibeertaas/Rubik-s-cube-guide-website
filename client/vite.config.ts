@@ -21,6 +21,8 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': 'http://localhost:4000',
+      '/sitemap.xml': 'http://localhost:4000',
+      '/robots.txt': 'http://localhost:4000',
     },
   },
 });

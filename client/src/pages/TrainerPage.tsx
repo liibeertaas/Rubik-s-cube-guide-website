@@ -55,6 +55,24 @@ export function TrainerPage() {
     setShowAlgorithm(false);
   }
 
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.code === 'Space') {
+        e.preventDefault(); // keep the page from scrolling
+        if (!showHint && !showAlgorithm) setShowHint(true);
+        else if (!showAlgorithm) setShowAlgorithm(true);
+      } else if (e.key === 'Enter' && showAlgorithm) {
+        next();
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+    // `next` reads all the state it needs at call time; re-binding on these
+    // two flags keeps the closure fresh without an extra useCallback dance.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showHint, showAlgorithm, cases, seenIds]);
+
   const recommended = current?.algs.find((a) => a.isRecommended) ?? current?.algs[0];
 
   return (
@@ -134,6 +152,8 @@ export function TrainerPage() {
       {cases && seenIds.size === cases.length && cases.length > 0 && (
         <p className="text-sm text-muted">{t('trainer.allSeen')}</p>
       )}
+
+      <p className="hidden text-xs text-muted sm:block">{t('trainer.shortcutsHint')}</p>
     </section>
   );
 }

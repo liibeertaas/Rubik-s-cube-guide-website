@@ -28,6 +28,7 @@ export function StatsPage() {
 
   useEffect(() => {
     if (user) getProgressStats().then(setStats);
+    else setStats(undefined); // don't keep showing the previous user's stats after logout
   }, [user]);
 
   return (

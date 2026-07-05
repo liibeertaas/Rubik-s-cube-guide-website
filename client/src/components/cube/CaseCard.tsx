@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LocalizedAlgCase } from '@/lib/api';
 import { CubePlayer } from './CubePlayer';
@@ -16,6 +17,34 @@ export interface CaseCardProps {
   /** Omit entirely to hide the "learned" toggle (e.g. when signed out). */
   learned?: boolean;
   onToggleLearned?: () => void;
+}
+
+function CopyAlgButton({ notation }: { notation: string }) {
+  const { t } = useTranslation();
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  function copy() {
+    navigator.clipboard.writeText(notation).then(() => {
+      setCopied(true);
+      clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 1500);
+    });
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={t('case.copy')}
+      title={t('case.copy')}
+      className="shrink-0 rounded px-1.5 py-0.5 text-xs text-muted transition-colors hover:text-text"
+    >
+      {copied ? t('case.copied') : '⧉'}
+    </button>
+  );
 }
 
 export function CaseCard({ algCase, learned, onToggleLearned }: CaseCardProps) {
@@ -39,7 +68,10 @@ export function CaseCard({ algCase, learned, onToggleLearned }: CaseCardProps) {
         <h3 className="font-heading text-base font-semibold">{algCase.name}</h3>
         <DifficultyDots level={algCase.difficulty} />
       </div>
-      <p className="alg-notation mt-1 break-words text-sm text-muted">{recommended.notation}</p>
+      <div className="mt-1 flex items-start justify-between gap-1">
+        <p className="alg-notation break-words text-sm text-muted">{recommended.notation}</p>
+        <CopyAlgButton notation={recommended.notation} />
+      </div>
       <p className="mt-2 text-sm text-muted">{algCase.recognition}</p>
 
       {onToggleLearned && (

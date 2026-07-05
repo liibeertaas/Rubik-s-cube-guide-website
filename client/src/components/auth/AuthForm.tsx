@@ -39,7 +39,8 @@ export function AuthForm({ mode, onSuccess }: { mode: 'login' | 'register'; onSu
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
+          className="w-full rounded-lg border bg-surface px-3 py-2 text-sm"
+          style={{ borderColor: 'var(--border-strong)' }}
         />
       </div>
       <div>
@@ -54,7 +55,8 @@ export function AuthForm({ mode, onSuccess }: { mode: 'login' | 'register'; onSu
           autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm"
+          className="w-full rounded-lg border bg-surface px-3 py-2 text-sm"
+          style={{ borderColor: 'var(--border-strong)' }}
         />
       </div>
 

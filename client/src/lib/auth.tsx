@@ -33,7 +33,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(await apiRegister(email, password));
     },
     async logout() {
-      await apiLogout();
+      // Clear local state even if the request fails (e.g. the token already
+      // expired and the server answers 401) — otherwise the UI stays "logged
+      // in" with no way out.
+      await apiLogout().catch(() => {});
       setUser(null);
     },
   };

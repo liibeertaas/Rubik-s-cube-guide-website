@@ -41,6 +41,8 @@ sitemapRouter.get('/sitemap.xml', async (req, res) => {
   res.type('application/xml').send(xml);
 });
 
-sitemapRouter.get('/robots.txt', (_req, res) => {
-  res.type('text/plain').send('User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n');
+sitemapRouter.get('/robots.txt', (req, res) => {
+  // The Sitemap directive must be an absolute URL per the robots.txt spec.
+  const siteUrl = `${req.protocol}://${req.get('host')}`;
+  res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);
 });
