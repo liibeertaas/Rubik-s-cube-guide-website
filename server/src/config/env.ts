@@ -24,4 +24,12 @@ export const env = {
   clientUrl: requireEnv('CLIENT_URL', 'http://localhost:5173'),
   jwtSecret,
   isProduction: process.env.NODE_ENV === 'production',
+  // Path to the built client (client/dist). When present, the server also
+  // serves the SPA from the same origin — required for the SameSite=Lax auth
+  // cookie to work on single-service hosts like Render. Left unset in the
+  // docker/nginx setup, where nginx serves the static files instead.
+  clientDist: process.env.CLIENT_DIST,
+  // Unlisted by default: robots.txt disallows crawling until SITE_PUBLIC=true.
+  // Pairs with the noindex meta tag in client/index.html.
+  sitePublic: process.env.SITE_PUBLIC === 'true',
 };

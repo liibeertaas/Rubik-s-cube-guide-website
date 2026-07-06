@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { SUPPORTED_LOCALES } from '@cubic/shared';
+import { env } from '../config/env.js';
 import { MethodModel } from '../models/Method.js';
 import { StageModel } from '../models/Stage.js';
 
@@ -42,6 +43,11 @@ sitemapRouter.get('/sitemap.xml', async (req, res) => {
 });
 
 sitemapRouter.get('/robots.txt', (req, res) => {
+  if (!env.sitePublic) {
+    // Unlisted deployment: ask crawlers to stay away entirely.
+    res.type('text/plain').send('User-agent: *\nDisallow: /\n');
+    return;
+  }
   // The Sitemap directive must be an absolute URL per the robots.txt spec.
   const siteUrl = `${req.protocol}://${req.get('host')}`;
   res.type('text/plain').send(`User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);

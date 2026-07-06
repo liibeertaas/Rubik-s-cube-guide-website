@@ -1,0 +1,34 @@
+# Render Blueprint — one free Web Service running Express, which serves both
+# the built React SPA and the /api routes from a single origin (required for
+# the SameSite=Lax auth cookie). Pair with a free MongoDB Atlas M0 cluster.
+#
+# First deploy:
+#   1. Create a free MongoDB Atlas M0 cluster; copy its connection string.
+#   2. In Render: New → Blueprint → point at this repo.
+#   3. Set MONGO_URI to the Atlas string (Network Access must allow 0.0.0.0/0).
+#   4. After the first deploy, set CLIENT_URL to the assigned onrender.com URL
+#      and redeploy (used for the CORS origin).
+#   5. Seed the database once (see README "Deploy → Render").
+services:
+  - type: web
+    name: cubic
+    runtime: node
+    plan: free
+    # --include=dev: NODE_ENV=production would otherwise skip the devDependencies
+    # (typescript, vite) that the build needs.
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      # Leave unset to stay unlisted (robots.txt disallows crawling); set to
+      # "true" only when you want the site publicly indexable.
+      # - key: SITE_PUBLIC
+      #   value: "true"
