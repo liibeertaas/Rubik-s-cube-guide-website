@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ProgressStatsDTO } from '@cubic/shared';
-import { getProgressStats } from '@/lib/api';
+import { Link, useParams } from 'react-router-dom';
+import type { ProgressStatsDTO, ReviewStateDTO } from '@cubic/shared';
+import { getProgressStats, getReviews } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { isReviewDue } from '@/lib/reviews';
 import { useSeo } from '@/lib/useSeo';
 
 function ProgressBar({ learned, total }: { learned: number; total: number }) {
@@ -22,14 +24,24 @@ function ProgressBar({ learned, total }: { learned: number; total: number }) {
 export function StatsPage() {
   const { t } = useTranslation();
   const { user, loading } = useAuth();
+  const { locale = 'uk' } = useParams();
   const [stats, setStats] = useState<ProgressStatsDTO>();
+  const [reviews, setReviews] = useState<ReviewStateDTO[]>();
 
   useSeo(`${t('stats.title')} — ${t('site.title')}`);
 
   useEffect(() => {
-    if (user) getProgressStats().then(setStats);
-    else setStats(undefined); // don't keep showing the previous user's stats after logout
+    if (user) {
+      getProgressStats().then(setStats);
+      getReviews().then((res) => setReviews(res.reviews));
+    } else {
+      // don't keep showing the previous user's data after logout
+      setStats(undefined);
+      setReviews(undefined);
+    }
   }, [user]);
+
+  const dueCount = (reviews ?? []).filter(isReviewDue).length;
 
   return (
     <section className="py-8">
@@ -39,6 +51,19 @@ export function StatsPage() {
 
       {stats && (
         <div className="mt-6 flex max-w-xl flex-col gap-8">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-surface p-4">
+            <p className="text-sm">{t('stats.dueLine', { count: dueCount })}</p>
+            {dueCount > 0 && (
+              <Link
+                to={`/${locale}/review`}
+                className="rounded-full px-4 py-1.5 text-sm font-semibold transition-opacity hover:opacity-90"
+                style={{ background: 'var(--accent)', color: 'var(--accent-contrast)' }}
+              >
+                {t('stats.reviewCta')}
+              </Link>
+            )}
+          </div>
+
           <div>
             <p className="mb-2 font-medium">{t('stats.overall', { learned: stats.totalLearned, total: stats.totalCases })}</p>
             <ProgressBar learned={stats.totalLearned} total={stats.totalCases} />

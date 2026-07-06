@@ -92,6 +92,12 @@
     "signInPrompt": "Увійди, щоб зберігати прогрес по вивчених кейсах.",
     "overall": "{{learned}} з {{total}} кейсів вивчено",
     "byMethod": "За методом",
-    "byStage": "За етапом"
+    "byStage": "За етапом",
+    "dueLine": "До повторення зараз: {{count}}",
+    "reviewCta": "Повторити →"
+  },
+  "review": {
+    "title": "Повторення",
+    "backToProgress": "← До прогресу"
   }
 }

@@ -90,6 +90,12 @@
     "signInPrompt": "Sign in to save your progress on learned cases.",
     "overall": "{{learned}} of {{total}} cases learned",
     "byMethod": "By method",
-    "byStage": "By stage"
+    "byStage": "By stage",
+    "dueLine": "Due for review now: {{count}}",
+    "reviewCta": "Review →"
+  },
+  "review": {
+    "title": "Review",
+    "backToProgress": "← Back to progress"
   }
 }

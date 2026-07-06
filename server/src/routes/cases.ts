@@ -10,9 +10,11 @@ const listQuerySchema = z.object({
   method: z.string().optional(),
   stage: z.string().optional(),
   group: z.string().optional(),
+  /** Comma-separated caseIds — used by the global review page to fetch exactly the due cases. */
+  ids: z.string().max(5000).optional(),
   lang: z.string().refine(isLocale).optional(),
   page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(100).default(50),
+  limit: z.coerce.number().int().min(1).max(200).default(50),
 });
 
 function localizeCase(algCase: AlgCaseDTO, lang: ReturnType<typeof parseLang>) {
@@ -34,12 +36,13 @@ casesRouter.get('/', async (req, res) => {
     res.status(400).json({ error: parsed.error.flatten() });
     return;
   }
-  const { method, stage, group, lang, page, limit } = parsed.data;
+  const { method, stage, group, ids, lang, page, limit } = parsed.data;
 
-  const filter: Record<string, string> = {};
+  const filter: Record<string, unknown> = {};
   if (method) filter.methodSlug = method;
   if (stage) filter.stageSlug = stage;
   if (group) filter.group = group;
+  if (ids) filter.caseId = { $in: ids.split(',').slice(0, 200) };
 
   const [cases, total] = await Promise.all([
     AlgCaseModel.find(filter)

@@ -100,6 +100,8 @@ export function getCases(params: {
   method?: string;
   stage?: string;
   group?: string;
+  /** Fetch exactly these caseIds (e.g. the globally-due review pool). */
+  ids?: string[];
   lang: Locale;
   limit?: number;
 }) {
@@ -107,6 +109,7 @@ export function getCases(params: {
   if (params.method) query.set('method', params.method);
   if (params.stage) query.set('stage', params.stage);
   if (params.group) query.set('group', params.group);
+  if (params.ids && params.ids.length > 0) query.set('ids', params.ids.join(','));
   if (params.limit) query.set('limit', String(params.limit));
   return getJson<CasesResponse>(`/cases?${query.toString()}`);
 }
